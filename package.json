@@ -1,0 +1,20 @@
+{
+  "name": "nl.forsec.itc308",
+  "version": "1.0.0",
+  "main": "app.js",
+  "license": "MIT",
+  "scripts": {
+    "images": "node scripts/render-images.js",
+    "test": "node test/dps.test.js"
+  },
+  "dependencies": {
+    "tuyapi": "^7.7.0"
+  },
+  "devDependencies": {
+    "homey": "^3.7.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wez3/homey-inkbird-itc308.git"
+  }
+}

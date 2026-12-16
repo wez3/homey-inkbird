@@ -1,0 +1,6 @@
+{
+  "1.0.0": {
+    "en": "First release. Local control of the Inkbird ITC-308-WIFI: current and target temperature, heating/cooling/idle output state, calibration and temperature alarms, plus flow cards.",
+    "nl": "Eerste release. Lokale aansturing van de Inkbird ITC-308-WIFI: huidige en streeftemperatuur, status verwarmen/koelen/inactief, kalibratie en temperatuuralarmen, plus flow-kaarten."
+  }
+}

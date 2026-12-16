@@ -1,0 +1,326 @@
+{
+  "id": "nl.forsec.itc308",
+  "version": "1.0.0",
+  "compatibility": ">=12.2.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Inkbird ITC-308 WiFi",
+    "nl": "Inkbird ITC-308 WiFi"
+  },
+  "description": {
+    "en": "Local control of the Inkbird ITC-308-WIFI temperature controller over your network.",
+    "nl": "Lokale aansturing van de Inkbird ITC-308-WIFI temperatuurregelaar via je netwerk."
+  },
+  "category": [
+    "climate"
+  ],
+  "brandColor": "#00A6CE",
+  "tags": {
+    "en": ["inkbird", "itc-308", "temperature", "thermostat", "tuya", "fermentation", "brewing"],
+    "nl": ["inkbird", "itc-308", "temperatuur", "thermostaat", "tuya", "fermentatie", "brouwen"]
+  },
+  "author": {
+    "name": "Wesley",
+    "email": "security@forsec.nl"
+  },
+  "source": "https://github.com/wez3/homey-inkbird-itc308",
+  "support": "https://github.com/wez3/homey-inkbird-itc308/issues",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png"
+  },
+  "capabilities": {
+    "itc_output_state": {
+      "type": "enum",
+      "title": {
+        "en": "Output",
+        "nl": "Uitgang"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": false,
+      "values": [
+        {
+          "id": "heating",
+          "title": {
+            "en": "Heating",
+            "nl": "Verwarmen"
+          }
+        },
+        {
+          "id": "cooling",
+          "title": {
+            "en": "Cooling",
+            "nl": "Koelen"
+          }
+        },
+        {
+          "id": "idle",
+          "title": {
+            "en": "Idle",
+            "nl": "Inactief"
+          }
+        }
+      ]
+    }
+  },
+  "drivers": [
+    {
+      "id": "itc308",
+      "name": {
+        "en": "ITC-308 WiFi",
+        "nl": "ITC-308 WiFi"
+      },
+      "class": "thermostat",
+      "capabilities": [
+        "measure_temperature",
+        "target_temperature",
+        "itc_output_state",
+        "alarm_generic"
+      ],
+      "capabilitiesOptions": {
+        "target_temperature": {
+          "min": -50,
+          "max": 99.9,
+          "step": 0.1,
+          "units": {
+            "en": "°C"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/itc308/assets/images/small.png",
+        "large": "/drivers/itc308/assets/images/large.png"
+      },
+      "pair": [
+        {
+          "id": "start",
+          "navigation": {
+            "next": "list_devices"
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection",
+            "nl": "Verbinding"
+          },
+          "children": [
+            {
+              "id": "ip",
+              "type": "text",
+              "label": {
+                "en": "IP address",
+                "nl": "IP-adres"
+              },
+              "value": "",
+              "hint": {
+                "en": "Leave empty to auto-discover. A fixed IP (DHCP reservation) is more reliable.",
+                "nl": "Laat leeg voor automatisch zoeken. Een vast IP (DHCP-reservering) is betrouwbaarder."
+              }
+            },
+            {
+              "id": "local_key",
+              "type": "text",
+              "label": {
+                "en": "Local Key",
+                "nl": "Local Key"
+              },
+              "value": ""
+            },
+            {
+              "id": "protocol_version",
+              "type": "dropdown",
+              "label": {
+                "en": "Protocol version",
+                "nl": "Protocolversie"
+              },
+              "value": "3.3",
+              "values": [
+                { "id": "3.1", "label": { "en": "3.1" } },
+                { "id": "3.3", "label": { "en": "3.3" } },
+                { "id": "3.4", "label": { "en": "3.4" } },
+                { "id": "3.5", "label": { "en": "3.5" } }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device settings",
+            "nl": "Apparaatinstellingen"
+          },
+          "children": [
+            {
+              "id": "calibration",
+              "type": "number",
+              "label": {
+                "en": "Temperature calibration (°C)",
+                "nl": "Temperatuurkalibratie (°C)"
+              },
+              "value": 0,
+              "min": -15,
+              "max": 15,
+              "step": 0.1,
+              "hint": {
+                "en": "Offset added to the measured temperature.",
+                "nl": "Correctie die bij de gemeten temperatuur wordt opgeteld."
+              }
+            },
+            {
+              "id": "high_alarm",
+              "type": "number",
+              "label": {
+                "en": "High temperature alarm (°C)",
+                "nl": "Alarm hoge temperatuur (°C)"
+              },
+              "value": 60,
+              "min": -50,
+              "max": 99.9,
+              "step": 0.1
+            },
+            {
+              "id": "low_alarm",
+              "type": "number",
+              "label": {
+                "en": "Low temperature alarm (°C)",
+                "nl": "Alarm lage temperatuur (°C)"
+              },
+              "value": -10,
+              "min": -50,
+              "max": 99.9,
+              "step": 0.1
+            },
+            {
+              "id": "temp_unit",
+              "type": "dropdown",
+              "label": {
+                "en": "Display unit on device",
+                "nl": "Weergave-eenheid op apparaat"
+              },
+              "value": "C",
+              "values": [
+                { "id": "C", "label": { "en": "Celsius (°C)" } },
+                { "id": "F", "label": { "en": "Fahrenheit (°F)" } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "flow": {
+    "triggers": [
+      {
+        "id": "output_changed",
+        "title": {
+          "en": "The output changed",
+          "nl": "De uitgang veranderde"
+        },
+        "titleFormatted": {
+          "en": "The output changed to [[state]]",
+          "nl": "De uitgang veranderde naar [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=itc308"
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "values": [
+              { "id": "heating", "label": { "en": "Heating", "nl": "Verwarmen" } },
+              { "id": "cooling", "label": { "en": "Cooling", "nl": "Koelen" } },
+              { "id": "idle", "label": { "en": "Idle", "nl": "Inactief" } }
+            ]
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "output_is",
+        "title": {
+          "en": "Output !{{is|is not}}",
+          "nl": "Uitgang !{{is|is niet}}"
+        },
+        "titleFormatted": {
+          "en": "Output !{{is|is not}} [[state]]",
+          "nl": "Uitgang !{{is|is niet}} [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=itc308"
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "values": [
+              { "id": "heating", "label": { "en": "Heating", "nl": "Verwarmen" } },
+              { "id": "cooling", "label": { "en": "Cooling", "nl": "Koelen" } },
+              { "id": "idle", "label": { "en": "Idle", "nl": "Inactief" } }
+            ]
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "set_target_temperature",
+        "title": {
+          "en": "Set the target temperature",
+          "nl": "Stel de streeftemperatuur in"
+        },
+        "titleFormatted": {
+          "en": "Set the target temperature to [[temperature]] °C",
+          "nl": "Stel de streeftemperatuur in op [[temperature]] °C"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=itc308"
+          },
+          {
+            "type": "number",
+            "name": "temperature",
+            "min": -50,
+            "max": 99.9,
+            "step": 0.1,
+            "label": {
+              "en": "°C"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
