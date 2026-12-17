@@ -113,10 +113,6 @@ class ITC308Device extends Homey.Device {
         }
       }
     }
-
-    if (dps[DP.FAULT] !== undefined) {
-      await this._safeSet('alarm_generic', Number(dps[DP.FAULT]) !== 0);
-    }
   }
 
   async _safeSet(capability, value) {

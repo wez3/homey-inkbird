@@ -1,4 +1,8 @@
 {
+  "1.0.6": {
+    "en": "Remove the vague 'Generic alarm', give the Output a flame icon, and point the app to its GitHub repository.",
+    "nl": "Verwijder het vage 'Generiek alarm', geef de Uitgang een vlam-icoon, en verwijs de app naar de GitHub-repository."
+  },
   "1.0.5": {
     "en": "Hide the redundant 'Continue' button on the pairing screen; the 'Connect & add' button handles everything.",
     "nl": "Verberg de overbodige 'Continue'-knop in het koppelscherm; de 'Connect & add'-knop doet alles."

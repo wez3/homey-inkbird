@@ -1,6 +1,6 @@
 {
   "id": "nl.forsec.itc308",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "compatibility": ">=12.2.0",
   "sdk": 3,
   "platforms": [
@@ -26,8 +26,8 @@
     "name": "Wesley",
     "email": "security@forsec.nl"
   },
-  "source": "https://github.com/wez3/homey-inkbird-itc308",
-  "support": "https://github.com/wez3/homey-inkbird-itc308/issues",
+  "source": "https://github.com/wez3/homey-inkbird",
+  "support": "https://github.com/wez3/homey-inkbird/issues",
   "images": {
     "small": "/assets/images/small.png",
     "large": "/assets/images/large.png"
@@ -35,6 +35,7 @@
   "capabilities": {
     "itc_output_state": {
       "type": "enum",
+      "icon": "/assets/flame.svg",
       "title": {
         "en": "Output",
         "nl": "Uitgang"
@@ -79,8 +80,7 @@
       "capabilities": [
         "measure_temperature",
         "target_temperature",
-        "itc_output_state",
-        "alarm_generic"
+        "itc_output_state"
       ],
       "capabilitiesOptions": {
         "target_temperature": {
