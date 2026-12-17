@@ -1,4 +1,8 @@
 {
+  "1.0.8": {
+    "en": "Remove the redundant Continue button from the pairing screen and give the Output a cleaner flame icon.",
+    "nl": "Verwijder de overbodige Continue-knop uit het koppelscherm en geef de Uitgang een mooier vlam-icoon."
+  },
   "1.0.7": {
     "en": "More device settings: heating/cooling differential and cooling delay, plus alarms/calibration/unit now read back live from the device. Clarify that pairing requires the Smart Life app (the Inkbird app cannot link to the Tuya IoT Platform).",
     "nl": "Meer apparaatinstellingen: verwarmings-/koelverschil en koelvertraging, plus alarmen/kalibratie/eenheid die nu live van het toestel worden ingelezen. Verduidelijkt dat koppelen via de Smart Life-app moet (de Inkbird-app kan niet aan het Tuya IoT-platform koppelen)."
