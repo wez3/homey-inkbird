@@ -26,8 +26,11 @@ class ITC308Driver extends Homey.Driver {
   }
 
   onPair(session) {
-    session.setHandler('test_connection', async (data) => {
-      // data: { name, ip, device_id, local_key }
+    const pending = {};
+
+    // The custom "start" view emits this; it tests the connection and, on
+    // success, stores the details for list_devices to return.
+    session.setHandler('save', async (data) => {
       if (!data.device_id || !data.local_key || !data.ip) {
         throw new Error('Device ID, Local Key and IP address are required');
       }
@@ -52,7 +55,20 @@ class ITC308Driver extends Homey.Driver {
         this.error('Disconnect after test failed:', err.message);
       }
 
+      Object.assign(pending, data);
       return true;
+    });
+
+    session.setHandler('list_devices', async () => {
+      if (!pending.device_id) return [];
+      return [{
+        name: pending.name || 'Inkbird ITC-308',
+        data: { id: pending.device_id },
+        settings: {
+          ip: pending.ip,
+          local_key: pending.local_key,
+        },
+      }];
     });
   }
 

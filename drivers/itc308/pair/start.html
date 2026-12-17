@@ -1,88 +1,66 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8" />
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 16px; }
-    label { display: block; margin: 14px 0 4px; font-weight: 600; font-size: 13px; }
-    input { width: 100%; box-sizing: border-box; padding: 10px; font-size: 14px;
-      border: 1px solid #ccc; border-radius: 8px; }
-    .hint { font-size: 12px; color: #777; margin-top: 4px; }
-    .error { color: #c0392b; margin-top: 14px; font-size: 13px; white-space: pre-wrap; }
-    .ok { color: #148f3a; margin-top: 14px; font-size: 13px; }
-    button { margin-top: 20px; width: 100%; padding: 12px; font-size: 15px; font-weight: 600;
-      color: #fff; background: #00A6CE; border: none; border-radius: 10px; cursor: pointer; }
-    button:disabled { opacity: 0.6; cursor: default; }
-  </style>
-</head>
-<body>
-  <p data-i18n="pair.intro">Enter the connection details of your Inkbird ITC-308-WIFI. Get the Device ID and Local Key from the Tuya IoT Platform after linking your Tuya / Smart Life account.</p>
+<script type="application/javascript">
+  Homey.setTitle('Add Inkbird ITC-308');
 
-  <label data-i18n="pair.name">Name</label>
-  <input id="name" type="text" value="Inkbird ITC-308" />
+  async function connectAndAdd() {
+    const msg = document.getElementById('message');
+    const data = {
+      name: document.getElementById('name').value.trim(),
+      device_id: document.getElementById('device_id').value.trim(),
+      local_key: document.getElementById('local_key').value.trim(),
+      ip: document.getElementById('ip').value.trim(),
+    };
 
-  <label data-i18n="pair.device_id">Device ID</label>
-  <input id="device_id" type="text" placeholder="bfxxxxxxxxxxxxxxxxxxxx" autocapitalize="off" autocorrect="off" spellcheck="false" />
-
-  <label data-i18n="pair.local_key">Local Key</label>
-  <input id="local_key" type="text" placeholder="xxxxxxxxxxxxxxxx" autocapitalize="off" autocorrect="off" spellcheck="false" />
-
-  <label data-i18n="pair.ip">IP address</label>
-  <input id="ip" type="text" placeholder="192.168.1.50" autocapitalize="off" autocorrect="off" spellcheck="false" />
-  <div class="hint" data-i18n="pair.ip_hint">The device's IP address. A fixed IP (DHCP reservation) keeps it reliable.</div>
-
-  <button id="connect" type="button" data-i18n="pair.connect">Connect &amp; add</button>
-
-  <div id="message"></div>
-
-  <script type="application/javascript">
-    function onHomeyReady(Homey) {
-      // Clear Homey's loading overlay FIRST, so the form is always interactive
-      // even if something below fails. (A lingering overlay swallows clicks.)
-      Homey.ready();
-      try { Homey.setTitle('Add Inkbird ITC-308'); } catch (e) { /* ignore */ }
-
-      var btn = document.getElementById('connect');
-      var msg = document.getElementById('message');
-
-      btn.addEventListener('click', function () {
-        var data = {
-          name: document.getElementById('name').value.trim(),
-          device_id: document.getElementById('device_id').value.trim(),
-          local_key: document.getElementById('local_key').value.trim(),
-          ip: document.getElementById('ip').value.trim(),
-        };
-
-        if (!data.device_id || !data.local_key || !data.ip) {
-          msg.className = 'error';
-          msg.textContent = 'Device ID, Local Key and IP address are required.';
-          return;
-        }
-
-        btn.disabled = true;
-        msg.className = '';
-        msg.textContent = 'Connecting…';
-
-        Promise.resolve(Homey.emit('test_connection', data))
-          .then(function () {
-            return Homey.createDevice({
-              name: data.name || 'Inkbird ITC-308',
-              data: { id: data.device_id },
-              settings: { ip: data.ip, local_key: data.local_key },
-            });
-          })
-          .then(function () {
-            msg.className = 'ok';
-            msg.textContent = 'Connected! Added to Homey.';
-            return Homey.done();
-          })
-          .catch(function (err) {
-            btn.disabled = false;
-            msg.className = 'error';
-            msg.textContent = 'Connection failed:\n' + (err && err.message ? err.message : err);
-          });
-      });
+    if (!data.device_id || !data.local_key || !data.ip) {
+      msg.className = 'homey-text-small';
+      msg.style.color = '#c0392b';
+      msg.textContent = 'Device ID, Local Key and IP address are required.';
+      return;
     }
-  </script>
-</body>
-</html>
+
+    const btn = document.getElementById('connect');
+    btn.disabled = true;
+    msg.style.color = '';
+    msg.className = 'homey-text-small-light';
+    msg.textContent = 'Connecting…';
+
+    try {
+      await Homey.emit('save', data);
+      msg.style.color = '#148f3a';
+      msg.textContent = 'Connected! Finishing up…';
+      Homey.showView('list_devices');
+    } catch (err) {
+      btn.disabled = false;
+      msg.style.color = '#c0392b';
+      msg.textContent = 'Connection failed: ' + (err && err.message ? err.message : err);
+    }
+  }
+</script>
+
+<fieldset class="homey-form-fieldset">
+  <legend class="homey-form-legend">Inkbird ITC-308-WIFI</legend>
+  <p class="homey-text-small-light">Enter the connection details. Get the Device ID and Local Key from the Tuya IoT Platform after linking your Tuya / Smart Life account.</p>
+
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="name">Name</label>
+    <input class="homey-form-input" id="name" type="text" value="Inkbird ITC-308" />
+  </div>
+
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="device_id">Device ID</label>
+    <input class="homey-form-input" id="device_id" type="text" placeholder="bfxxxxxxxxxxxxxxxxxxxx" autocapitalize="off" autocorrect="off" spellcheck="false" />
+  </div>
+
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="local_key">Local Key</label>
+    <input class="homey-form-input" id="local_key" type="text" placeholder="xxxxxxxxxxxxxxxx" autocapitalize="off" autocorrect="off" spellcheck="false" />
+  </div>
+
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="ip">IP address</label>
+    <input class="homey-form-input" id="ip" type="text" placeholder="192.168.1.50" autocapitalize="off" autocorrect="off" spellcheck="false" />
+    <small class="homey-text-small-light">A fixed IP (DHCP reservation) keeps it reliable.</small>
+  </div>
+
+  <button id="connect" class="homey-button-primary-full" onclick="connectAndAdd()">Connect &amp; add</button>
+  <div id="message" class="homey-text-small-light" style="margin-top:12px; white-space:pre-wrap;"></div>
+</fieldset>

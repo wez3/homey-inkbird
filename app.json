@@ -1,6 +1,6 @@
 {
   "id": "nl.forsec.itc308",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "compatibility": ">=12.2.0",
   "sdk": 3,
   "platforms": [
@@ -104,7 +104,24 @@
       },
       "pair": [
         {
-          "id": "start"
+          "id": "start",
+          "navigation": {
+            "next": "list_devices"
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "options": {
+            "singular": true
+          },
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
         }
       ],
       "settings": [

@@ -1,4 +1,8 @@
 {
+  "1.0.4": {
+    "en": "Rework pairing to the proven Homey pattern (Homey as a global, custom button, list_devices flow) so the Connect button works reliably.",
+    "nl": "Pairing herzien naar het beproefde Homey-patroon (Homey als global, eigen knop, list_devices-flow) zodat de Verbind-knop betrouwbaar werkt."
+  },
   "1.0.3": {
     "en": "Fix the Connect button being unclickable (the loading overlay no longer blocks the pairing form).",
     "nl": "Fix dat de Verbind-knop niet klikbaar was (de laad-overlay blokkeert het koppelscherm niet meer)."
