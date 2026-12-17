@@ -64,16 +64,17 @@
           return;
         }
 
-        Homey.emit('test_connection', data, function (err) {
-          if (err) {
+        Promise.resolve(Homey.emit('test_connection', data))
+          .then(function () {
+            msg.className = 'ok';
+            msg.textContent = Homey.__('pair.success') || 'Connected! Finishing up…';
+            Homey.showView('list_devices');
+          })
+          .catch(function (err) {
             msg.className = 'error';
-            msg.textContent = (Homey.__('pair.failed') || 'Connection failed') + ':\n' + err;
-            return;
-          }
-          msg.className = 'ok';
-          msg.textContent = Homey.__('pair.success') || 'Connected! Finishing up…';
-          Homey.showView('list_devices');
-        });
+            msg.textContent = (Homey.__('pair.failed') || 'Connection failed') + ':\n'
+              + (err && err.message ? err.message : err);
+          });
       });
 
       Homey.ready();

@@ -43,7 +43,15 @@ class ITC308Driver extends Homey.Driver {
       });
 
       await this._withTimeout((async () => {
-        if (!data.ip) await tuya.find();
+        if (!data.ip) {
+          try {
+            await tuya.find();
+          } catch (err) {
+            throw new Error('Could not auto-discover the device. Enter its IP address manually '
+              + '(check your router) — automatic discovery only works when Homey is on the same '
+              + 'subnet as the device.');
+          }
+        }
         await tuya.connect();
       })(), CONNECT_TEST_TIMEOUT_MS, 'Connection test timed out');
 

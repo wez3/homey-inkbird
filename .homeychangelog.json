@@ -1,4 +1,8 @@
 {
+  "1.0.1": {
+    "en": "Fix pairing: the device is now added reliably (no more premature 'no devices found'), and a clearer message when the IP must be entered manually.",
+    "nl": "Pairing-fix: het toestel wordt nu betrouwbaar toegevoegd (geen voortijdige 'geen apparaten gevonden' meer), plus een duidelijkere melding wanneer het IP handmatig ingevuld moet worden."
+  },
   "1.0.0": {
     "en": "First release. Local control of the Inkbird ITC-308-WIFI: current and target temperature, heating/cooling/idle output state, calibration and temperature alarms, plus flow cards.",
     "nl": "Eerste release. Lokale aansturing van de Inkbird ITC-308-WIFI: huidige en streeftemperatuur, status verwarmen/koelen/inactief, kalibratie en temperatuuralarmen, plus flow-kaarten."
