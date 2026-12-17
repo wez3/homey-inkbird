@@ -1,4 +1,8 @@
 {
+  "1.0.3": {
+    "en": "Fix the Connect button being unclickable (the loading overlay no longer blocks the pairing form).",
+    "nl": "Fix dat de Verbind-knop niet klikbaar was (de laad-overlay blokkeert het koppelscherm niet meer)."
+  },
   "1.0.2": {
     "en": "Simpler, reliable pairing: one screen with its own Connect button that tests and adds the device directly. IP address is now required (no flaky auto-discovery), and the protocol version is fixed to the one that works (3.3).",
     "nl": "Eenvoudigere, betrouwbare koppeling: één scherm met een eigen Verbind-knop die het toestel test en direct toevoegt. IP-adres is nu verplicht (geen onbetrouwbare auto-discovery), en de protocolversie staat vast op wat werkt (3.3)."

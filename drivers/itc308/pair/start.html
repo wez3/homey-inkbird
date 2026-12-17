@@ -37,7 +37,10 @@
 
   <script type="application/javascript">
     function onHomeyReady(Homey) {
-      Homey.setTitle(Homey.__('pair.title') || 'Add ITC-308');
+      // Clear Homey's loading overlay FIRST, so the form is always interactive
+      // even if something below fails. (A lingering overlay swallows clicks.)
+      Homey.ready();
+      try { Homey.setTitle('Add Inkbird ITC-308'); } catch (e) { /* ignore */ }
 
       var btn = document.getElementById('connect');
       var msg = document.getElementById('message');
@@ -52,13 +55,13 @@
 
         if (!data.device_id || !data.local_key || !data.ip) {
           msg.className = 'error';
-          msg.textContent = Homey.__('pair.missing') || 'Device ID, Local Key and IP address are required.';
+          msg.textContent = 'Device ID, Local Key and IP address are required.';
           return;
         }
 
         btn.disabled = true;
         msg.className = '';
-        msg.textContent = Homey.__('pair.connecting') || 'Connecting…';
+        msg.textContent = 'Connecting…';
 
         Promise.resolve(Homey.emit('test_connection', data))
           .then(function () {
@@ -70,18 +73,15 @@
           })
           .then(function () {
             msg.className = 'ok';
-            msg.textContent = Homey.__('pair.success') || 'Connected! Added to Homey.';
+            msg.textContent = 'Connected! Added to Homey.';
             return Homey.done();
           })
           .catch(function (err) {
             btn.disabled = false;
             msg.className = 'error';
-            msg.textContent = (Homey.__('pair.failed') || 'Connection failed') + ':\n'
-              + (err && err.message ? err.message : err);
+            msg.textContent = 'Connection failed:\n' + (err && err.message ? err.message : err);
           });
       });
-
-      Homey.ready();
     }
   </script>
 </body>
