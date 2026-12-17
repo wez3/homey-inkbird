@@ -1,5 +1,8 @@
 <script type="application/javascript">
   Homey.setTitle('Add Inkbird ITC-308');
+  // Hide Homey's own "Continue" chrome button; our "Connect & add" button
+  // drives the flow, so the chrome one is redundant.
+  try { Homey.showNextButton(false); } catch (e) { /* ignore */ }
 
   async function connectAndAdd() {
     const msg = document.getElementById('message');

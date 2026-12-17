@@ -1,4 +1,8 @@
 {
+  "1.0.5": {
+    "en": "Hide the redundant 'Continue' button on the pairing screen; the 'Connect & add' button handles everything.",
+    "nl": "Verberg de overbodige 'Continue'-knop in het koppelscherm; de 'Connect & add'-knop doet alles."
+  },
   "1.0.4": {
     "en": "Rework pairing to the proven Homey pattern (Homey as a global, custom button, list_devices flow) so the Connect button works reliably.",
     "nl": "Pairing herzien naar het beproefde Homey-patroon (Homey als global, eigen knop, list_devices-flow) zodat de Verbind-knop betrouwbaar werkt."
