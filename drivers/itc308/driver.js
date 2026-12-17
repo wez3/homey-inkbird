@@ -26,34 +26,25 @@ class ITC308Driver extends Homey.Driver {
   }
 
   onPair(session) {
-    let formData = null;
-
     session.setHandler('test_connection', async (data) => {
-      // data: { name, ip, device_id, local_key, protocol_version }
-      if (!data.device_id || !data.local_key) {
-        throw new Error('Device ID and Local Key are required');
+      // data: { name, ip, device_id, local_key }
+      if (!data.device_id || !data.local_key || !data.ip) {
+        throw new Error('Device ID, Local Key and IP address are required');
       }
 
       const tuya = new TuyAPI({
         id: data.device_id,
         key: data.local_key,
-        ip: data.ip || undefined,
-        version: data.protocol_version || '3.3',
+        ip: data.ip,
+        version: '3.3',
         issueGetOnConnect: true,
       });
 
-      await this._withTimeout((async () => {
-        if (!data.ip) {
-          try {
-            await tuya.find();
-          } catch (err) {
-            throw new Error('Could not auto-discover the device. Enter its IP address manually '
-              + '(check your router) — automatic discovery only works when Homey is on the same '
-              + 'subnet as the device.');
-          }
-        }
-        await tuya.connect();
-      })(), CONNECT_TEST_TIMEOUT_MS, 'Connection test timed out');
+      await this._withTimeout(
+        tuya.connect(),
+        CONNECT_TEST_TIMEOUT_MS,
+        'Connection test timed out — check the IP address, Local Key and that the device is on and reachable from Homey.',
+      );
 
       try {
         tuya.disconnect();
@@ -61,21 +52,7 @@ class ITC308Driver extends Homey.Driver {
         this.error('Disconnect after test failed:', err.message);
       }
 
-      formData = data;
       return true;
-    });
-
-    session.setHandler('list_devices', async () => {
-      if (!formData) return [];
-      return [{
-        name: formData.name || 'Inkbird ITC-308',
-        data: { id: formData.device_id },
-        settings: {
-          ip: formData.ip || '',
-          local_key: formData.local_key,
-          protocol_version: formData.protocol_version || '3.3',
-        },
-      }];
     });
   }
 

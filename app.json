@@ -1,6 +1,6 @@
 {
   "id": "nl.forsec.itc308",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "compatibility": ">=12.2.0",
   "sdk": 3,
   "platforms": [
@@ -105,17 +105,6 @@
       "pair": [
         {
           "id": "start"
-        },
-        {
-          "id": "list_devices",
-          "template": "list_devices",
-          "navigation": {
-            "next": "add_devices"
-          }
-        },
-        {
-          "id": "add_devices",
-          "template": "add_devices"
         }
       ],
       "settings": [
@@ -135,8 +124,8 @@
               },
               "value": "",
               "hint": {
-                "en": "Leave empty to auto-discover. A fixed IP (DHCP reservation) is more reliable.",
-                "nl": "Laat leeg voor automatisch zoeken. Een vast IP (DHCP-reservering) is betrouwbaarder."
+                "en": "The device's IP address. A fixed IP (DHCP reservation) keeps it reliable.",
+                "nl": "Het IP-adres van het toestel. Een vast IP (DHCP-reservering) houdt het betrouwbaar."
               }
             },
             {
@@ -147,21 +136,6 @@
                 "nl": "Local Key"
               },
               "value": ""
-            },
-            {
-              "id": "protocol_version",
-              "type": "dropdown",
-              "label": {
-                "en": "Protocol version",
-                "nl": "Protocolversie"
-              },
-              "value": "3.3",
-              "values": [
-                { "id": "3.1", "label": { "en": "3.1" } },
-                { "id": "3.3", "label": { "en": "3.3" } },
-                { "id": "3.4", "label": { "en": "3.4" } },
-                { "id": "3.5", "label": { "en": "3.5" } }
-              ]
             }
           ]
         },
