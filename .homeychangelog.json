@@ -1,4 +1,8 @@
 {
+  "1.0.9": {
+    "en": "Clarify in the store description that pairing uses the Smart Life app.",
+    "nl": "Verduidelijk in de store-beschrijving dat koppelen via de Smart Life-app gaat."
+  },
   "1.0.8": {
     "en": "Remove the redundant Continue button from the pairing screen and give the Output a cleaner flame icon.",
     "nl": "Verwijder de overbodige Continue-knop uit het koppelscherm en geef de Uitgang een mooier vlam-icoon."

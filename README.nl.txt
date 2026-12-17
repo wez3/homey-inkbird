@@ -1,6 +1,6 @@
 Bedien je Inkbird ITC-308-WIFI temperatuurregelaar rechtstreeks vanuit Homey, via je lokale netwerk.
 
-De ITC-308-WIFI is onder de motorkap een Tuya-apparaat. Deze app praat er lokaal (LAN) mee, dus het blijft werken zonder internetverbinding en reageert snel. Je hebt eenmalig de Device ID en Local Key van het apparaat nodig, op te halen via het Tuya IoT Platform nadat je je Inkbird / Tuya Smart account hebt gekoppeld.
+De ITC-308-WIFI is onder de motorkap een Tuya-apparaat. Deze app praat er lokaal (LAN) mee, dus het blijft werken zonder internetverbinding en reageert snel. Je hebt eenmalig de Device ID en Local Key van het apparaat nodig, op te halen via het Tuya IoT Platform nadat je je Smart Life account hebt gekoppeld.
 
 Functies:
 - Zie de huidige gemeten temperatuur.

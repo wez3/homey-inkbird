@@ -1,6 +1,6 @@
 Control your Inkbird ITC-308-WIFI temperature controller directly from Homey, over your local network.
 
-The ITC-308-WIFI is a Tuya-based device. This app talks to it locally (LAN), so it keeps working without an internet connection and responds quickly. You only need the device's Device ID and Local Key once, obtained from the Tuya IoT Platform after linking your Inkbird / Tuya Smart account.
+The ITC-308-WIFI is a Tuya-based device. This app talks to it locally (LAN), so it keeps working without an internet connection and responds quickly. You only need the device's Device ID and Local Key once, obtained from the Tuya IoT Platform after linking your Smart Life account.
 
 Features:
 - See the current measured temperature.
