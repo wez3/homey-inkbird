@@ -30,17 +30,21 @@ connection parameters (IP, Local Key, protocol version).
 The ITC-308-WIFI is a Tuya device, so pairing needs its Tuya **Device ID** and
 **Local Key**. The usual route:
 
-1. Pair the controller in the **Inkbird** or **Tuya Smart / Smart Life** app.
+1. Pair the controller in the **Tuya Smart** or **Smart Life** app. The
+   **Inkbird** app will *not* work for this: its QR scanner refuses the Tuya IoT
+   "Link App Account" code, so an Inkbird account cannot be linked to the Tuya
+   IoT Platform. If the device is currently in the Inkbird app, remove it there
+   ("Remove Device → Disconnect and wipe data") and re-add it in Smart Life via
+   *Add Device → Add Manually → Others → Other (Wi-Fi)*.
 2. Create a (free) [Tuya IoT Platform](https://iot.tuya.com/) account and link
-   your app account under *Cloud → Development → Link Tuya App Account*.
+   your Smart Life account under *Cloud → Development → Link Tuya App Account*
+   (scan the QR with the Smart Life app).
 3. Read the Device ID and Local Key from the device page (or use a tool such as
    `tuya-cli wizard` / `tinytuya`).
 4. In Homey: *Add device → Inkbird ITC-308 WiFi → ITC-308 WiFi*, enter the
-   Device ID, Local Key, optional fixed IP and the protocol version (usually
-   `3.3`; newer firmware may need `3.4`/`3.5`).
+   Device ID, Local Key and the device's IP address.
 
-A fixed IP (DHCP reservation in your router) is recommended for reliability; if
-left blank the app discovers the device by its ID on the LAN.
+A fixed IP (DHCP reservation in your router) is recommended for reliability.
 
 ## Development
 

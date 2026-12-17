@@ -113,6 +113,48 @@ class ITC308Device extends Homey.Device {
         }
       }
     }
+
+    await this._syncSettingsFromDps(dps);
+  }
+
+  /**
+   * Reflect the device's own configuration back into the Homey settings panel,
+   * so what you see there matches the device. setSettings() does not trigger
+   * onSettings(), so this will not loop back to the device.
+   */
+  async _syncSettingsFromDps(dps) {
+    const current = this.getSettings();
+    const next = {};
+
+    const scaled = {
+      calibration: DP.CALIBRATION,
+      high_alarm: DP.HIGH_ALARM,
+      low_alarm: DP.LOW_ALARM,
+      heating_diff: DP.HEATING_DIFF,
+      cooling_diff: DP.COOLING_DIFF,
+    };
+    for (const [key, dp] of Object.entries(scaled)) {
+      if (dps[dp] !== undefined) {
+        const val = fromRaw(dps[dp]);
+        if (current[key] !== val) next[key] = val;
+      }
+    }
+
+    if (dps[DP.COOLING_DELAY] !== undefined) {
+      const val = Number(dps[DP.COOLING_DELAY]);
+      if (current.cooling_delay !== val) next.cooling_delay = val;
+    }
+    if (dps[DP.TEMP_UNIT] !== undefined && current.temp_unit !== dps[DP.TEMP_UNIT]) {
+      next.temp_unit = dps[DP.TEMP_UNIT];
+    }
+
+    if (Object.keys(next).length > 0) {
+      try {
+        await this.setSettings(next);
+      } catch (err) {
+        this.error('Sync settings from device failed:', err.message);
+      }
+    }
   }
 
   async _safeSet(capability, value) {
@@ -155,6 +197,16 @@ class ITC308Device extends Homey.Device {
       }
       if (changedKeys.includes('temp_unit')) {
         await this._writeDp(DP.TEMP_UNIT, newSettings.temp_unit);
+      }
+      if (changedKeys.includes('heating_diff')) {
+        await this._writeDp(DP.HEATING_DIFF, toRaw(newSettings.heating_diff));
+      }
+      if (changedKeys.includes('cooling_diff')) {
+        await this._writeDp(DP.COOLING_DIFF, toRaw(newSettings.cooling_diff));
+      }
+      if (changedKeys.includes('cooling_delay')) {
+        // Integer minutes, no 0.1 scaling.
+        await this._writeDp(DP.COOLING_DELAY, Math.round(Number(newSettings.cooling_delay)));
       }
     }
 

@@ -1,4 +1,8 @@
 {
+  "1.0.7": {
+    "en": "More device settings: heating/cooling differential and cooling delay, plus alarms/calibration/unit now read back live from the device. Clarify that pairing requires the Smart Life app (the Inkbird app cannot link to the Tuya IoT Platform).",
+    "nl": "Meer apparaatinstellingen: verwarmings-/koelverschil en koelvertraging, plus alarmen/kalibratie/eenheid die nu live van het toestel worden ingelezen. Verduidelijkt dat koppelen via de Smart Life-app moet (de Inkbird-app kan niet aan het Tuya IoT-platform koppelen)."
+  },
   "1.0.6": {
     "en": "Remove the vague 'Generic alarm', give the Output a flame icon, and point the app to its GitHub repository.",
     "nl": "Verwijder het vage 'Generiek alarm', geef de Uitgang een vlam-icoon, en verwijs de app naar de GitHub-repository."
